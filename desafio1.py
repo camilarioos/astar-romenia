@@ -16,3 +16,15 @@ for cidade, vizinhos in mapa_romenia.items():
         print(cidade)
 
 
+# ----- Parte 2 -----
+# Imprimir as cidades com h(n) menor que 200 km.
+
+print()
+print('--- Cidades com h(n) menor que 200 km ---')
+
+for cidade in heuristica_bucareste:
+    if heuristica_bucareste[cidade] < 200:
+        print(cidade)
+
+
+
