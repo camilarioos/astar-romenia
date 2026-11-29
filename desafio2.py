@@ -37,3 +37,32 @@ print('Caminho:', ' -> '.join(caminho))
 print('Custo total:', custo_total, 'km')
 
 
+# ----- Exercício 2 -----
+# Mostrar os valores de g, h e f para cada cidade do caminho.
+
+def mostrar_g_h_f(caminho):
+
+    g = 0
+
+    print()
+    print('--- Exercício 2 ---')
+
+    for i, cidade in enumerate(caminho):
+
+        # Calcula o custo acumulado até a cidade atual.
+        if i > 0:
+            cidade_anterior = caminho[i - 1]
+
+            for vizinho, custo_estrada in mapa_romenia[cidade_anterior]:
+                if vizinho == cidade:
+                    g += custo_estrada
+                    break
+
+        h = heuristica_bucareste[cidade]
+        f = g + h
+
+        print(f'{cidade}: g={g}, h={h}, f={f}')
+
+
+# Chama a função para mostrar os valores do caminho.
+mostrar_g_h_f(caminho)
