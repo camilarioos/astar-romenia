@@ -115,3 +115,6 @@ def main():
 # ----- PASSO 5: só roda o main() quando o arquivo é executado direto -----
 if __name__ == '__main__':
     main()
+
+
+ # Última fase do astar-romenia.py, com a busca A* completa, mostrando o rastro da busca e testando outras origens.
