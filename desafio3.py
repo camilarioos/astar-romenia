@@ -6,7 +6,7 @@ from mapa import mapa_romenia, heuristica_bucareste
 
 
 # ----- Exercício 1 -----
-# Expandir Sibiu e ordenar a fronteira pelo menor f.
+# Expandir Sibiu e ordenar a fronteira pelo menor f (custo total estimado).
 
 # Fronteira após expandir Arad.
 fronteira = [
@@ -36,5 +36,18 @@ print('--- Exercício 1: Ordenação por f ---')
 for f, g, cidade, caminho in fronteira:
     print(f'{cidade}({f})')
 
+# ----- Exercício 2 -----
+# Ordenar a mesma fronteira pelo menor g(custo real acumulado desde a cidade inicial.)
+
+fronteira.sort(key=lambda no: no[1])
+
+print()
+print('--- Exercício 2: Ordenação por g ---')
+
+for f, g, cidade, caminho in fronteira:
+    print(f'{cidade}(g={g})')
+
+print()
+print('Primeiro nó:', fronteira[0][2])
 
 
