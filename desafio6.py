@@ -76,3 +76,36 @@ print('--- PARTE 1 ---')
 print('Caminho:', ' -> '.join(caminho))
 print('Custo total:', custo, 'km')
 print('Iterações:', iteracoes)
+
+
+# ----- PARTE 2 -----
+# Executar a busca a partir de Lugoj, Mehadia e Eforie.
+
+cidades_iniciais = ['Lugoj', 'Mehadia', 'Eforie']
+
+print()
+print('--- PARTE 2 ---')
+
+# Percorre cada cidade inicial.
+for inicio in cidades_iniciais:
+
+    # Executa a busca utilizando a heurística original.
+    caminho, custo, iteracoes = busca_a_estrela(
+        inicio,
+        'Bucharest',
+        mapa_romenia,
+        heuristica_bucareste
+    )
+
+    # Exibe os resultados.
+    print()
+    print('Origem:', inicio)
+    print('Caminho:', ' -> '.join(caminho))
+    print('Custo total:', custo, 'km')
+    print('Iterações:', iteracoes)
+
+
+# ----- PARTE 3 -----
+# Contar quantas vezes o laço while é executado.
+# A contagem foi implementada na função busca_a_estrela,
+# utilizando a variável iteracoes.
