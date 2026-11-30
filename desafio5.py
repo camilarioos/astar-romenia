@@ -51,3 +51,52 @@ def busca_gulosa(inicio, objetivo):
     return None, float('inf')
 
 
+# ----- EXERCÍCIO 2: TESTE DE OBJETIVO AO GERAR O VIZINHO -----
+
+def busca_objetivo_antecipado(inicio, objetivo):
+
+    # Inicializa a fronteira com a cidade inicial.
+    fronteira = [(heuristica_bucareste[inicio], 0, inicio, [inicio])]
+
+    # Guarda as cidades já exploradas.
+    explorados = set()
+
+    # Continua enquanto houver cidades na fronteira.
+    while fronteira:
+
+        # Organiza a fronteira pelo menor f.
+        fronteira.sort(key=lambda no: no[0])
+
+        # Retira o nó com menor f.
+        f_atual, g_atual, cidade_atual, caminho = fronteira.pop(0)
+
+        # Ignora cidades que já foram exploradas.
+        if cidade_atual in explorados:
+            continue
+
+        # Marca a cidade atual como explorada.
+        explorados.add(cidade_atual)
+
+        # Percorre os vizinhos da cidade atual.
+        for vizinho, custo_estrada in mapa_romenia[cidade_atual]:
+
+            # Considera apenas vizinhos ainda não explorados.
+            if vizinho not in explorados:
+
+                # Calcula o custo acumulado até o vizinho.
+                novo_g = g_atual + custo_estrada
+
+                # Verifica imediatamente se o vizinho é o destino.
+                # Se for, retorna sem comparar os outros caminhos da fronteira.
+                if vizinho == objetivo:
+                    return caminho + [vizinho], novo_g
+
+                # Calcula o custo estimado total.
+                novo_f = novo_g + heuristica_bucareste[vizinho]
+
+                # Adiciona o vizinho à fronteira.
+                fronteira.append((novo_f, novo_g, vizinho, caminho + [vizinho]))
+
+    # Retorna caso não encontre um caminho.
+    return None, float('inf')
+
