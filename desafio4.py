@@ -32,4 +32,9 @@ def expandir(no, explorados):
     return filhos
 
 
+# ----- PASSO 3: preparar a fronteira -----
+inicio = 'Arad'
+fronteira = [(heuristica_bucareste[inicio], 0, inicio, [inicio])]
+explorados = set()
+
 
