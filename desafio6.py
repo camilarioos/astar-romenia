@@ -58,3 +58,21 @@ def busca_a_estrela(inicio, objetivo, grafo, heuristica):
     return None, 0, iteracoes
 
 
+# ----- PARTE 1 -----
+# Trocar a heurística original por zero.
+
+# Cria um dicionário com valor zero para todas as cidades.
+h_zero = {c: 0 for c in mapa_romenia}
+
+# Executa a busca de Arad até Bucharest usando h_zero.
+caminho, custo, iteracoes = busca_a_estrela(
+    'Arad',
+    'Bucharest',
+    mapa_romenia,
+    h_zero
+)
+
+print('--- PARTE 1 ---')
+print('Caminho:', ' -> '.join(caminho))
+print('Custo total:', custo, 'km')
+print('Iterações:', iteracoes)
