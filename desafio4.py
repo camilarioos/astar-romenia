@@ -15,3 +15,21 @@ def mostrar_fronteira(fronteira):
     print(' fronteira:', ', '.join(partes))
 
 
+# ----- PASSO 2: expandir um nó -----
+def expandir(no, explorados):
+    f_atual, g_atual, cidade_atual, caminho = no
+    filhos = []
+
+    for vizinho, custo_estrada in mapa_romenia[cidade_atual]:
+        if vizinho in explorados:
+            continue
+
+        novo_g = g_atual + custo_estrada
+        novo_f = novo_g + heuristica_bucareste[vizinho]
+
+        filhos.append((novo_f, novo_g, vizinho, caminho + [vizinho]))
+
+    return filhos
+
+
+
