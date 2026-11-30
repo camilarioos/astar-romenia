@@ -3,7 +3,7 @@
  # Rode com: python fase2_caminhos.py
 
  # ----- PASSO 1: importar os dados -----
-from mapa import mapa_romenia, heuristica_bucareste
+from Fases.mapa import mapa_romenia, heuristica_bucareste
 
 # ----- PASSO 2: função que devolve o custo de UMA estrada -----
 def custo_da_estrada(origem, destino):

@@ -3,7 +3,7 @@
 # Rode com: python fase1_explorar.py
 
 # ----- PASSO 1: trazer os dados do arquivo mapa.py -----
-from mapa import mapa_romenia, heuristica_bucareste
+from Fases.mapa import mapa_romenia, heuristica_bucareste
 
 # ----- PASSO 2: quantas cidades existem? -----
 print('Quantidade de cidades no mapa:', len(mapa_romenia))

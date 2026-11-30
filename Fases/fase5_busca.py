@@ -4,7 +4,7 @@
 # Rode com: python fase5_busca.py
 
 # ----- PASSO 1: importar os dados -----
-from mapa import mapa_romenia, heuristica_bucareste
+from Fases.mapa import mapa_romenia, heuristica_bucareste
 
 # ----- PASSO 2: a função de busca A* -----
 def busca_a_estrela(inicio, objetivo):

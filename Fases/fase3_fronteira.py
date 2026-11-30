@@ -3,7 +3,7 @@
  # Rode com: python fase3_fronteira.py
 
  # ----- PASSO 1: importar os dados -----
-from mapa import mapa_romenia, heuristica_bucareste
+from Fases.mapa import mapa_romenia, heuristica_bucareste
 
 # ----- PASSO 2: montar o nó inicial e a fronteira -----
 # Um nó é uma tupla com 4 posições: (f, g, cidade, caminho)

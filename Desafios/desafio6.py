@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 # exercicio6.py — Exercícios da busca A*
 
-from mapa import mapa_romenia, heuristica_bucareste
+from Fases.mapa import mapa_romenia, heuristica_bucareste
 
 
 # ----- FUNÇÃO DE BUSCA -----

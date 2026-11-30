@@ -3,7 +3,7 @@
 # desafio1.py — Desafios da busca A*
 
 # Importa os dados do mapa da Romênia.
-from mapa import mapa_romenia, heuristica_bucareste
+from Fases.mapa import mapa_romenia, heuristica_bucareste
 
 
 # ----- Parte 1 -----

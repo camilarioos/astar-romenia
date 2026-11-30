@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 # desafio2.py — Desafios da busca A*
 
-from mapa import mapa_romenia, heuristica_bucareste
+from Fases.mapa import mapa_romenia, heuristica_bucareste
 
 
 # ----- Exercício 1 -----

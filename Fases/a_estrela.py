@@ -9,7 +9,7 @@
 # f(n): estimativa do custo total do caminho que passa por n
 
 # ----- PASSO 1: importar os dados -----
-from mapa import mapa_romenia, heuristica_bucareste
+from Fases.mapa import mapa_romenia, heuristica_bucareste
 
 # ----- PASSO 2: funções de apoio para imprimir -----
 def resumo_fronteira(fronteira):
