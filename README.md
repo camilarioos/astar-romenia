@@ -1,48 +1,230 @@
 # Busca A* em Python — Mapa da Romênia
 
-**Aluno:** Camila Rios
-**Disciplina:** Engenharia de Software
+**Disciplina:** Engenharia de Software  
+**Linguagem:** Python
 
-## Sobre o projeto
+## 1. Sobre o projeto
 
-Este projeto implementa o algoritmo de busca A* utilizando o mapa da Romênia como exemplo. O desenvolvimento foi realizado em seis fases, acompanhando passo a passo a construção do algoritmo.
+Este projeto apresenta a implementação do algoritmo de busca A* utilizando o mapa da Romênia como exemplo prático.
 
-O objetivo é encontrar o caminho de menor custo entre duas cidades, utilizando o custo percorrido e a heurística até o destino.
+O desenvolvimento foi dividido em seis fases, com o objetivo de construir o algoritmo gradualmente, começando pela exploração dos dados do mapa e avançando até a implementação completa da busca.
 
-## Estrutura do projeto
+O algoritmo procura encontrar um caminho de menor custo entre uma cidade de origem e uma cidade de destino. Para isso, considera o custo já percorrido e uma estimativa do custo que ainda falta percorrer.
 
-O repositório está organizado em duas pastas principais:
+Além das fases principais, o projeto contém seis exercícios complementares que permitem explorar o funcionamento da busca, testar diferentes critérios de ordenação e observar os resultados de alterações no algoritmo.
 
-### Fases
+## 2. Fundamentos do algoritmo A*
 
-Contém os arquivos desenvolvidos durante as seis fases do projeto.
+O algoritmo A* utiliza três valores principais para avaliar os caminhos:
 
-| Arquivo | Conteúdo |
-|---|---|
-| `mapa.py` | Dados do mapa da Romênia e heurísticas |
-| `fase1_explorar.py` | Exploração dos dados do mapa |
-| `fase2_caminhos.py` | Cálculo de caminhos e custos |
-| `fase3_fronteira.py` | Estrutura dos nós e da fronteira |
-| `fase4_expandir.py` | Expansão dos nós e conjunto de explorados |
-| `fase5_busca.py` | Implementação da busca com laço `while` |
-| `a_estrela.py` | Implementação completa do algoritmo A* |
+- **g(n):** custo real acumulado desde a cidade inicial até a cidade atual.
+- **h(n):** estimativa do custo restante até o destino. Neste projeto, é utilizada a distância em linha reta até Bucareste.
+- **f(n):** custo total estimado do caminho, calculado pela soma de g(n) e h(n).
 
-### Desafios
+A fórmula utilizada é:
 
-Contém os exercícios complementares propostos durante o desenvolvimento.
+**f(n) = g(n) + h(n)**
 
-| Arquivo | Conteúdo |
-|---|---|
-| `desafio1.py` | Análise das cidades, heurísticas e estradas |
-| `desafio2.py` | Cálculo de custos de caminhos e valores g, h e f |
-| `desafio3.py` | Expansão manual de nós e ordenação da fronteira |
-| `desafio4.py` | Análise das rodadas de expansão |
-| `desafio5.py` | Alterações na ordenação e no teste do objetivo |
-| `desafio6.py` | Heurística zero, diferentes cidades de origem e iterações |
+O algoritmo utiliza esses valores para decidir qual cidade deve ser explorada primeiro. A fronteira é organizada pelo menor valor de f(n), priorizando os caminhos com menor custo total estimado.
 
-## Como executar
+### Estruturas utilizadas
 
-É necessário ter o Python instalado.
+**Mapa da Romênia:** representa as cidades e suas conexões. Cada cidade possui uma lista de vizinhos e os respectivos custos das estradas.
+
+**Heurística:** armazena a estimativa da distância em linha reta de cada cidade até Bucareste.
+
+**Fronteira:** lista que guarda os nós que ainda podem ser explorados. Cada nó é representado por uma tupla com quatro elementos:
+
+`(f, g, cidade, caminho)`
+
+**Explorados:** conjunto utilizado para armazenar as cidades que já foram expandidas, evitando que sejam processadas novamente.
+
+## 3. Desenvolvimento por fases
+
+### Fase 1 — Exploração dos dados
+
+Arquivo: `Fases/fase1_explorar.py`
+
+A primeira fase apresenta a estrutura dos dados do mapa da Romênia, sem realizar uma busca.
+
+São explorados:
+- A quantidade de cidades e valores heurísticos.
+- Os vizinhos de uma cidade.
+- A estrutura das listas e tuplas.
+- O acesso aos elementos de uma tupla.
+- A utilização do laço `for` para percorrer as estradas.
+- A consulta aos valores da heurística.
+
+O objetivo é compreender como os dados estão organizados antes de utilizá-los no algoritmo.
+
+### Fase 2 — Caminhos e custos
+
+Arquivo: `Fases/fase2_caminhos.py`
+
+Nesta fase são desenvolvidas funções para calcular o custo de uma estrada e o custo total de um caminho.
+
+Também são apresentados os valores g(n), h(n) e f(n) para cada cidade de um percurso.
+
+São comparados dois caminhos diferentes entre Arad e Bucareste, permitindo observar como os custos acumulados e as estimativas influenciam a avaliação de cada rota.
+
+### Fase 3 — Fronteira e estrutura dos nós
+
+Arquivo: `Fases/fase3_fronteira.py`
+
+A terceira fase introduz a estrutura utilizada para representar os nós da busca.
+
+Cada nó armazena:
+- O custo estimado total (f).
+- O custo real acumulado (g).
+- A cidade atual.
+- O caminho percorrido.
+
+A fronteira é criada com a cidade inicial, recebe seus vizinhos e é ordenada pelo valor de f(n). Assim, é possível identificar qual nó será selecionado para a próxima expansão.
+
+### Fase 4 — Expansão dos nós
+
+Arquivo: `Fases/fase4_expandir.py`
+
+Nesta etapa, a expansão dos nós é organizada em funções.
+
+A função `expandir()` recebe um nó e o conjunto de cidades exploradas. Em seguida, percorre seus vizinhos, calcula os novos custos e retorna os nós filhos que poderão ser adicionados à fronteira.
+
+Também são realizadas rodadas de expansão manual, permitindo acompanhar as alterações na fronteira e no conjunto de explorados.
+
+### Fase 5 — Implementação da busca com while
+
+Arquivo: `Fases/fase5_busca.py`
+
+A quinta fase reúne as etapas anteriores em um processo de busca automatizado utilizando o laço `while`.
+
+A cada iteração:
+1. A fronteira é ordenada pelo menor valor de f(n).
+2. O primeiro nó é retirado da fronteira.
+3. É verificado se a cidade atual corresponde ao destino.
+4. A cidade é adicionada ao conjunto de explorados.
+5. Seus vizinhos são percorridos e os novos nós são adicionados à fronteira.
+
+O processo continua até que o destino seja encontrado ou não existam mais nós para explorar.
+
+### Fase 6 — Implementação completa do A*
+
+Arquivo: `Fases/a_estrela.py`
+
+A última fase reúne a implementação completa do algoritmo A*.
+
+A função `busca_a_estrela()` recebe a cidade inicial, o destino, o mapa e a heurística. Também possui um parâmetro que permite controlar a exibição do acompanhamento da busca.
+
+O programa apresenta:
+- A cidade que está sendo expandida.
+- Os valores de g(n), h(n) e f(n).
+- A organização da fronteira.
+- O caminho encontrado.
+- O custo real total e a quantidade de passos.
+
+Também são realizados testes com outras cidades de origem, mantendo Bucareste como destino.
+
+## 4. Exercícios complementares
+
+Os exercícios estão organizados na pasta `Desafios/` e complementam o desenvolvimento das seis fases.
+
+### Exercício 1 — Análise do mapa
+
+Arquivo: `Desafios/desafio1.py`
+
+Realiza consultas sobre os dados do mapa, identificando:
+- Cidades com exatamente uma estrada.
+- Cidades com valor heurístico inferior a 200 km.
+- A estrada de maior custo do mapa.
+
+### Exercício 2 — Custo dos caminhos
+
+Arquivo: `Desafios/desafio2.py`
+
+Calcula o custo total de um caminho específico e apresenta os valores de g(n), h(n) e f(n) para cada cidade percorrida.
+
+### Exercício 3 — Ordenação da fronteira
+
+Arquivo: `Desafios/desafio3.py`
+
+Realiza a expansão dos vizinhos de Sibiu e compara duas formas de ordenar a fronteira:
+- Pelo menor valor de f(n).
+- Pelo menor valor de g(n).
+
+O exercício permite observar como diferentes critérios alteram a seleção do próximo nó.
+
+### Exercício 4 — Rodadas de expansão
+
+Arquivo: `Desafios/desafio4.py`
+
+Implementa funções para mostrar a fronteira e expandir os nós. Em seguida, executa seis rodadas de expansão, exibindo as cidades selecionadas e o conjunto de explorados.
+
+### Exercício 5 — Alterações no critério de busca
+
+Arquivo: `Desafios/desafio5.py`
+
+Apresenta duas modificações no funcionamento da busca:
+
+- **Exercício 1:** altera a ordenação da fronteira para considerar somente a heurística h(n), sem somar o custo já percorrido.
+- **Exercício 2:** modifica o teste do objetivo para verificar se o destino foi encontrado durante a geração dos vizinhos, em vez de verificar somente quando o nó é retirado da fronteira.
+
+Essas alterações permitem observar como mudanças no critério de seleção e no momento do teste de objetivo podem influenciar o resultado da busca.
+
+### Exercício 6 — Heurística e diferentes origens
+
+Arquivo: `Desafios/desafio6.py`
+
+Realiza três experimentos:
+
+- Substitui a heurística original por uma heurística com valor zero para todas as cidades.
+- Executa a busca a partir de Lugoj, Mehadia e Eforie, mantendo Bucareste como destino.
+- Conta quantas vezes o laço `while` é executado durante a busca.
+
+## 5. Estrutura do projeto
+
+```text
+astar-romenia/
+│
+├── Fases/
+│   ├── mapa.py
+│   ├── fase1_explorar.py
+│   ├── fase2_caminhos.py
+│   ├── fase3_fronteira.py
+│   ├── fase4_expandir.py
+│   ├── fase5_busca.py
+│   └── a_estrela.py
+│
+├── Desafios/
+│   ├── desafio1.py
+│   ├── desafio2.py
+│   ├── desafio3.py
+│   ├── desafio4.py
+│   ├── desafio5.py
+│   └── desafio6.py
+│
+├── .gitignore
+└── README.md
+```
+
+## 6. Como executar o projeto
+
+### Pré-requisitos
+
+- Python instalado.
+- Git (opcional, para clonar o repositório).
+
+### Clonar o repositório
+
+```bash
+git clone https://github.com/camilarioos/astar-romenia.git
+```
+
+Entre na pasta do projeto:
+
+```bash
+cd astar-romenia
+```
+
+### Executar o algoritmo principal
 
 Na pasta principal do projeto, execute:
 
@@ -50,9 +232,17 @@ Na pasta principal do projeto, execute:
 python -m Fases.a_estrela
 ```
 
-## Resultado
+Para executar os exercícios individualmente, utilize, por exemplo:
 
-O algoritmo encontrou o seguinte caminho de Arad até Bucharest:
+```bash
+python -m Desafios.desafio1
+```
+
+Basta substituir `desafio1` pelo nome do arquivo desejado.
+
+## 7. Resultado da busca
+
+Na execução principal, utilizando Arad como origem e Bucareste como destino, o algoritmo encontrou o seguinte caminho:
 
 ```text
 Arad -> Sibiu -> Rimnicu Vilcea -> Pitesti -> Bucharest
@@ -61,15 +251,17 @@ Arad -> Sibiu -> Rimnicu Vilcea -> Pitesti -> Bucharest
 **Custo real total:** 418 km  
 **Quantidade de passos:** 4
 
-O resultado corresponde ao apresentado na Figura 3.24 do livro *Inteligência Artificial*, de Russell e Norvig.
+O resultado corresponde ao apresentado na Figura 3.24 do livro *Inteligência Artificial*, de Stuart Russell e Peter Norvig.
 
-## Tecnologias utilizadas
+O programa também realiza testes com outras cidades de origem, permitindo verificar o funcionamento da busca em diferentes situações.
 
-- Python
-- Git
-- GitHub
-- Visual Studio Code
+## 8. Tecnologias utilizadas
 
-## Referência
+- **Python:** implementação do algoritmo e dos exercícios.
+- **Git:** controle de versão do projeto.
+- **GitHub:** armazenamento e compartilhamento do repositório.
+- **Visual Studio Code:** ambiente utilizado para desenvolvimento.
+
+## 9. Referência bibliográfica
 
 RUSSELL, Stuart; NORVIG, Peter. *Inteligência Artificial*. 3. ed. Rio de Janeiro: Elsevier, 2013.
