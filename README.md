@@ -207,8 +207,78 @@ astar-romenia/
 ├── .gitignore
 └── README.md
 ```
+## 6. Arquitetura e fluxo de funcionamento
 
-## 6. Como executar o projeto
+O projeto foi organizado em três partes principais, cada uma com uma responsabilidade específica.
+
+### Organização dos componentes
+
+**Arquivo `Fases/mapa.py`**
+
+Armazena os dados utilizados pelo algoritmo, incluindo:
+- Cidades e suas conexões.
+- Distâncias entre as cidades.
+- Valores heurísticos de cada cidade até Bucareste.
+
+**Pasta `Fases/`**
+
+Contém as etapas de desenvolvimento do algoritmo A*, desde a exploração do mapa até a implementação da busca completa.
+
+**Pasta `Desafios/`**
+
+Reúne exercícios complementares que exploram diferentes comportamentos do algoritmo e critérios de seleção dos nós.
+
+### Fluxo de funcionamento do algoritmo A*
+
+A busca pelo melhor caminho segue uma sequência de etapas:
+
+1. **Inicialização:** recebe a cidade de origem e o destino.
+2. **Criação da fronteira:** adiciona a cidade inicial à lista de cidades que serão analisadas.
+3. **Ordenação:** organiza a fronteira considerando o menor valor de f(n).
+4. **Seleção:** seleciona a cidade com o menor custo estimado.
+5. **Verificação:** verifica se a cidade selecionada é o destino.
+6. **Expansão:** se o destino não foi encontrado, analisa as cidades vizinhas.
+7. **Atualização:** calcula os custos e adiciona novos caminhos à fronteira.
+8. **Finalização:** quando o destino é encontrado, retorna o caminho percorrido e a distância total.
+
+O processo se repete até encontrar o destino ou até que não existam mais caminhos para explorar.
+
+### Representação do fluxo
+
+```text
+Início
+  |
+  v
+Receber origem e destino
+  |
+  v
+Inicializar fronteira
+  |
+  v
+Ordenar pelo menor f(n)
+  |
+  v
+Selecionar uma cidade
+  |
+  v
+Destino encontrado?
+  |             |
+ Sim            Não
+  |             |
+  v             v
+Retornar       Explorar
+caminho        cidades vizinhas
+e distância        |
+                   v
+              Atualizar fronteira
+                   |
+                   v
+              Repetir o processo
+```
+
+Essa estrutura permite visualizar como os dados do mapa, a fronteira e as cidades exploradas trabalham em conjunto para encontrar um caminho até o destino.
+
+## 7. Como executar o projeto
 
 ### Pré-requisitos
 
@@ -243,7 +313,7 @@ python -m Desafios.desafio1
 
 Basta substituir `desafio1` pelo nome do arquivo desejado.
 
-## 7. Resultado da busca
+## 8. Resultado da busca
 
 Na execução principal, utilizando Arad como origem e Bucareste como destino, o algoritmo encontrou o seguinte caminho:
 
@@ -258,19 +328,19 @@ O resultado corresponde ao apresentado na Figura 3.24 do livro *Inteligência Ar
 
 O programa também realiza testes com outras cidades de origem, permitindo verificar o funcionamento da busca em diferentes situações.
 
-## 8. Tecnologias utilizadas
+## 9. Tecnologias utilizadas
 
 - **Python:** implementação do algoritmo e dos exercícios.
 - **Git:** controle de versão do projeto.
 - **GitHub:** armazenamento e compartilhamento do repositório.
 - **Visual Studio Code:** ambiente utilizado para desenvolvimento.
 
-## 9. Referência bibliográfica
+## 10. Referência bibliográfica
 
 RUSSELL, Stuart; NORVIG, Peter. *Inteligência Artificial*. 3. ed. Rio de Janeiro: Elsevier, 2013.
 
 
-## 10. Como executar as fases e os exercícios
+## 11. Como executar as fases e os exercícios
 
 Todos os comandos devem ser executados no terminal a partir da pasta principal do projeto (`astar-romenia`).
 
