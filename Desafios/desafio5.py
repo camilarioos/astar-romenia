@@ -1,4 +1,6 @@
 
+from Fases.mapa import mapa_romenia, heuristica_bucareste
+
 # ----- EXERCÍCIO 1 -----
 
 def busca_gulosa(inicio, objetivo):
