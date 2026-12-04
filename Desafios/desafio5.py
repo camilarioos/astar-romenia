@@ -102,3 +102,23 @@ def busca_objetivo_antecipado(inicio, objetivo):
     # Retorna caso não encontre um caminho.
     return None, float('inf')
 
+    # ----- EXECUÇÃO DOS EXERCÍCIOS -----
+
+if __name__ == '__main__':
+
+    # Executa o Exercício 1.
+    caminho, custo = busca_gulosa('Arad', 'Bucharest')
+
+    print('--- Exercício 1: Ordenação somente por h(n) ---')
+    print('Caminho:', ' -> '.join(caminho))
+    print('Custo total:', custo, 'km')
+
+    print()
+
+    # Executa o Exercício 2.
+    caminho, custo = busca_objetivo_antecipado('Arad', 'Bucharest')
+
+    print('--- Exercício 2: Teste antecipado do objetivo ---')
+    print('Caminho:', ' -> '.join(caminho))
+    print('Custo total:', custo, 'km')
+

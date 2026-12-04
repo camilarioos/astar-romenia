@@ -169,15 +169,18 @@ Apresenta duas modificações no funcionamento da busca:
 
 Essas alterações permitem observar como mudanças no critério de seleção e no momento do teste de objetivo podem influenciar o resultado da busca.
 
+
 ### Exercício 6 — Heurística e diferentes origens
 
 Arquivo: `Desafios/desafio6.py`
 
-Realiza três experimentos:
+Realiza experimentos para observar o comportamento da busca A*:
 
-- Substitui a heurística original por uma heurística com valor zero para todas as cidades.
-- Executa a busca a partir de Lugoj, Mehadia e Eforie, mantendo Bucareste como destino.
-- Conta quantas vezes o laço `while` é executado durante a busca.
+- Executa uma busca com heurística igual a zero para todas as cidades, registrando o caminho, o custo total e a quantidade de iterações.
+- Executa novas buscas a partir de Lugoj, Mehadia e Eforie, mantendo Bucareste como destino.
+- Apresenta o caminho encontrado, o custo total e a quantidade de iterações de cada execução.
+
+O exercício permite comparar o comportamento da busca em diferentes situações e observar a quantidade de iterações realizadas.
 
 ## 5. Estrutura do projeto
 
@@ -265,3 +268,47 @@ O programa também realiza testes com outras cidades de origem, permitindo verif
 ## 9. Referência bibliográfica
 
 RUSSELL, Stuart; NORVIG, Peter. *Inteligência Artificial*. 3. ed. Rio de Janeiro: Elsevier, 2013.
+
+
+## 10. Como executar as fases e os exercícios
+
+Todos os comandos devem ser executados no terminal a partir da pasta principal do projeto (`astar-romenia`).
+
+### Execução das fases
+
+Para executar cada fase individualmente, utilize os comandos abaixo:
+
+| Fase | Comando |
+|---|---|
+| Fase 1 — Exploração dos dados | `python -m Fases.fase1_explorar` |
+| Fase 2 — Caminhos e custos | `python -m Fases.fase2_caminhos` |
+| Fase 3 — Fronteira | `python -m Fases.fase3_fronteira` |
+| Fase 4 — Expansão dos nós | `python -m Fases.fase4_expandir` |
+| Fase 5 — Busca com while | `python -m Fases.fase5_busca` |
+| Fase 6 — Busca A* completa | `python -m Fases.a_estrela` |
+
+### Execução dos exercícios
+
+Os exercícios complementares também podem ser executados individualmente:
+
+```bash
+python -m Desafios.desafio1
+```
+
+Para executar outro exercício, substitua o número pelo arquivo desejado, de `desafio1` até `desafio6`.
+
+
+### Resultados da execução das fases
+
+As seis fases foram executadas individualmente para verificar seu funcionamento.
+
+| Fase | Resultado da verificação |
+|---|---|
+| Fase 1 | Exploração das 20 cidades e dos valores heurísticos |
+| Fase 2 | Comparação de caminhos com custos de 450 km e 418 km |
+| Fase 3 | Criação e ordenação da fronteira pelo valor de f(n) |
+| Fase 4 | Expansão dos nós e atualização dos explorados |
+| Fase 5 | Busca com resultado de 418 km em 4 estradas |
+| Fase 6 | Busca A* completa, com resultado de 418 km em 4 estradas |
+
+Os resultados confirmam o funcionamento das etapas implementadas e permitem acompanhar a evolução do algoritmo até sua versão completa.
