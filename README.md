@@ -2,6 +2,7 @@
 
 **Disciplina:** Engenharia de Software  
 **Linguagem:** Python
+**Autora**: Camila Rios
 
 ## 1. Sobre o projeto
 
